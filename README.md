@@ -1,45 +1,34 @@
-# 🏫 Intranet scolaire — Envoi d’emails automatisés (Flask)
+# Intranet scolaire | Préparer un courriel de classe
 
-## 🎯 Objectif
-Développer un intranet pour faciliter la communication école-parents : gestion de messages,
-personnalisation à partir d’une base de données, et envoi d’emails automatisés via un serveur SMTP.
+**Prototype Flask pour faciliter la communication avec les parents.** Le scénario : sélectionner une classe, personnaliser un modèle de message, vérifier l’aperçu, puis transmettre les courriels via un relais SMTP. L’aperçu permet de relire le texte avant un envoi groupé.
 
-## 🧱 Fonctionnalités
-- Interface web (enseignants / administration)
-- Messages personnalisés (modèle + variables)
-- Base de données (SQLite au départ, extensible)
-- Envoi d’emails via Postfix (SMTP)
-- Déploiement Linux : Nginx + Gunicorn
+```mermaid
+flowchart LR
+  A["Sélectionner une classe"] --> B["Rédiger le message"]
+  B --> C["Relire l’aperçu"]
+  C --> D["Confirmer l’envoi"]
+  D --> E["Relais SMTP"]
+```
 
-## 🏗️ Architecture
-- **Frontend** : pages HTML (Flask templates)
-- **Backend** : Flask (Python)
-- **DB** : SQLite (puis migration possible)
-- **Reverse proxy** : Nginx
-- **App server** : Gunicorn
-- **SMTP** : Postfix
+*Schéma du parcours visé, et non d’un déploiement vérifié.*
 
-👉 Détails : `docs/ARCHITECTURE.md`
+## Ce que contient le dépôt
 
-## ⚙️ Déploiement (résumé)
-1. Installer dépendances Python
-2. Configurer `.env`
-3. Lancer Gunicorn (systemd)
-4. Configurer Nginx
-5. Tester envoi email (Postfix)
+| Élément | État du code publié |
+| --- | --- |
+| Application Flask | Point d’entrée et fabrique d’application présents; le module d’administration importé n’est pas publié. |
+| Connexion | Route de démonstration avec identifiants codés en dur; à remplacer avant toute exposition. |
+| Courriels | Fonction SMTP dans le dépôt, sans preuve d’intégration au parcours complet ni d’envoi réel. |
+| Modèles, aperçu et classes | Parcours visé; les gabarits, le schéma SQLite et les données de démonstration ne sont pas fournis. |
+| Hébergement Linux | Nginx, Gunicorn et Postfix décrivent l’architecture cible; pas un service en ligne. |
 
-👉 Procédure complète : `docs/INSTALL.md`
+## Reprendre le prototype
 
-## 🔐 Sécurité
-- Pas de secrets dans le repo
-- Exemple `.env` fourni
-- Recommandations de durcissement (Nginx/SMTP)
+1. Compléter et tester la fabrique Flask : récupérer le module d’administration et les modèles HTML manquants.
+2. Créer un jeu de données **entièrement fictif** et une boîte de test qui intercepte les messages. Commencer par vérifier l’aperçu, notamment les variables manquantes et le nombre de destinataires.
+3. Remplacer la connexion de démonstration, stocker les secrets dans l’environnement et vérifier que l’envoi ne peut partir qu’après confirmation. Prévoir une journalisation sans contenu de message ni adresse de destinataire.
+4. Une fois le parcours local validé, consulter l’architecture cible pour préparer un déploiement. **La version publiée ne démarre pas en l’état** : les instructions historiques ne remplacent pas les composants manquants.
 
-👉 Voir : `docs/SECURITY.md`
+[Point d’entrée Python](run.py) · [Fabrique Flask](src/app.py) · [Fonction SMTP](src/routes/src/mail.py) · [Architecture cible](docs/ARCHITECTURE.md)
 
-## 📸 Preuves
-Captures d’écran : `screenshots/`
-
-## 👨‍💻 Auteur
-Wassim Ben Younes — AEC Infrastructure informatique & cybersécurité
-Portfolio : https://wassim-18.github.io/Portfolio/
+**Wassim Ben Younes** · [Portfolio](https://wassim-18.github.io/Portfolio/)

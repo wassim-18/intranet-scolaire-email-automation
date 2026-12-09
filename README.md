@@ -1,5 +1,10 @@
 # Intranet scolaire | Préparer un courriel de classe
 
+**[⬇ Télécharger Elbaraa pour Windows](https://github.com/wassim-18/intranet-scolaire-email-automation/raw/refs/heads/main/Elbaraa-Intranet-Windows.zip)** · [Guide de démarrage](./COMMENCER-ICI.txt)
+
+La version locale Elbaraa est autonome : annuaire des enseignantes et des élèves, import CSV, aperçu et messagerie individuelle. Après extraction, ouvre le guide, puis lance `Lancer-Elbaraa.bat` avec Python 3.11 ou plus récent. Commence en mode simulation. L’envoi réel demande une configuration SMTP personnelle. L’archive ne contient que des données fictives.
+
+
 **[▶ Essayer la démo interactive : écrire à un parent](https://wassim-18.github.io/Portfolio/demo-message-parent.html)**
 
 Démo autonome : choisis un parent fictif, rédige un message et vérifie l’aperçu. Aucun courriel n’est envoyé.

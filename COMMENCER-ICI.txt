@@ -1,0 +1,91 @@
+JARDIN D’ENFANTS ELBARAA — GUIDE WINDOWS
+======================================
+
+1. INSTALLER ET LANCER
+   - Installe Python 3.11 ou plus récent depuis https://www.python.org/downloads/
+     si Python n’est pas déjà installé. Active « Add Python to PATH » si proposé.
+     Aucune bibliothèque à installer avec pip.
+   - Dans l’Explorateur Windows, clic droit sur le ZIP > Extraire tout.
+     Extrais-le dans un dossier local privé (évite un dossier synchronisé).
+   - Ouvre le dossier extrait Elbaraa et double-clique sur Lancer-Elbaraa.bat.
+     Garde la fenêtre noire ouverte. Si le navigateur ne s’ouvre pas, tape
+     http://127.0.0.1:8765/ dans Chrome ou Edge.
+   - Si Windows ne trouve pas Python, ouvre PowerShell dans le dossier et essaie
+     « py -3 --version » ou « python --version » pour vérifier l’installation.
+     Si le port est occupé : « py -3 elbaraa.py --port 8766 ».
+
+2. ESSAI SANS ENVOI
+   - Dans la fenêtre noire, choisis 1 (simulation).
+   - Dans le navigateur, clique « Importer un CSV » et choisis exemple-fictif.csv.
+     L’annuaire affiche une enseignante et deux élèves avec leur parent référent.
+   - Dans l’annuaire, clique « Écrire » à côté d’une fiche. Entre un objet
+     et un message, puis clique « Vérifier l’aperçu ».
+   - Vérifie le nom et l’adresse dans l’aperçu, coche la confirmation et clique
+     « Confirmer la simulation ». Le journal indique qu’aucun courriel n’a été envoyé.
+   - « Modifier » permet de corriger une fiche. « Supprimer cette fiche »
+     demande une confirmation avant de la retirer.
+
+3. REMPLIR L’ANNUAIRE RÉEL
+   - « Ajouter une fiche » permet de saisir un élève et un parent référent,
+     ou une enseignante. Une fiche élève contient un seul contact parent.
+   - Pour une liste, fais une copie locale de modele-annuaire.csv. Garde l’en-tête
+     type;nom;classe;parent;courriel. Une ligne par fiche. Type attendu :
+     enseignante ou eleve (sans accent). Pour une enseignante, laisse la
+     colonne parent vide et indique son courriel. Pour un élève, indique le
+     nom et l’adresse du parent autorisé à recevoir les communications.
+   - Enregistre en CSV UTF-8 dans Excel (les séparateurs « ; » et « , »
+     sont acceptés). Clique « Importer un CSV » et sélectionne le fichier.
+     Si une ligne est invalide, rien n’est importé. Les doublons exacts sont
+     ignorés. Pour mettre à jour une adresse existante, utilise « Modifier ».
+   - Aucun nom réel n’est inclus. Saisis ou importe seulement les données
+     nécessaires, sur ton PC. N’envoie pas de liste de familles dans le chat et
+     ne publie jamais le CSV réel ni le dossier donnees/ sur GitHub.
+
+4. PREMIER VRAI COURRIEL : ENVOIE-LE À TOI-MÊME
+   - Ajoute une fiche de test avec TA PROPRE adresse de réception. N’utilise
+     pas une fiche avec example.invalid : ces adresses fictives sont bloquées.
+   - Arrête Elbaraa avec Ctrl+C dans la fenêtre noire, relance-le et choisis 2.
+   - Pour Gmail, utilise de préférence une boîte dédiée au jardin d’enfants.
+     Google demande la validation en deux étapes pour les mots de passe
+     d’application. Si ton compte permet d’en créer, suis le guide officiel :
+     https://support.google.com/mail/answer/185833?hl=fr
+     Saisis l’adresse de la boîte d’envoi, garde smtp.gmail.com / ssl / 465
+     et l’identifiant proposé, puis saisis le mot de passe d’application
+     dans la fenêtre noire. Il ne s’affiche pas et n’est pas enregistré.
+     N’utilise pas le mot de passe habituel de ton compte.
+     Paramètres Google (SMTP authentifié) :
+     https://support.google.com/a/answer/176600?hl=fr
+   - Si Google ne propose pas les mots de passe d’application, demande
+     à l’administrateur de la boîte un relais SMTP authentifié compatible.
+     N’affaiblis pas la sécurité de la boîte. Elbaraa ne gère pas OAuth.
+   - Pour un autre fournisseur, renseigne ses valeurs officielles :
+     serveur, mode SSL/TLS ou STARTTLS, port, identifiant et secret SMTP.
+   - Dans le navigateur, ouvre ta fiche de test. Objet : « Test Elbaraa ».
+     Rédige un message sans données privées et clique « Vérifier l’aperçu ».
+     Vérifie ton adresse, coche la case, puis clique « Envoyer le courriel réel ».
+     Vérifie toi-même la réception (et le dossier indésirable).
+     « Accepté par le serveur SMTP » n’est pas une preuve de réception.
+   - Ensuite seulement, écris à un parent ou à une enseignante qui doit
+     recevoir la communication. L’appli n’envoie qu’à une adresse à la fois.
+     N’envoie pas de renseignements sensibles sur un enfant par courriel ordinaire.
+
+5. DONNÉES ET LIMITES
+   - Version mono-utilisateur installée sur un seul PC. Disponible uniquement
+     sur 127.0.0.1. Pas de compte, pas d’accès partagé, pas d’envoi de groupe.
+     Ne redirige pas le port, n’expose pas l’application sur Internet.
+   - Le dossier donnees/ est créé à côté du programme au premier lancement :
+     il contient la base SQLite de l’annuaire et le journal. Protège ce dossier
+     avec les permissions du compte Windows et le chiffrement du disque.
+     Pour sauvegarder, ferme d’abord l’application puis copie le dossier
+     dans un emplacement privé et protégé. Pour le restaurer, application
+     arrêtée, remplace le dossier donnees/ par la sauvegarde.
+   - Le contenu et l’objet des courriels ne sont pas stockés en base.
+     L’aperçu expire après 10 minutes et ne peut être envoyé qu’une fois.
+     Le journal garde la date et le résultat de l’opération. Un envoi réel
+     passe chez ton fournisseur : il ne reste pas uniquement sur ton PC.
+   - En cas de connexion interrompue après un envoi, vérifie d’abord la
+     boîte destinataire avant de réessayer, pour éviter un doublon.
+   - Pour supprimer les exemples, efface uniquement leurs fiches dans
+     l’annuaire, ou commence dans une autre copie extraite du projet.
+
+Développeur : « py -3 -m unittest -v » dans le dossier pour lancer les tests.

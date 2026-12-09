@@ -1,0 +1,5 @@
+donnees/
+__pycache__/
+*.sqlite*
+.env
+annuaire-reel.csv

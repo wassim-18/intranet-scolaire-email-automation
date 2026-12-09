@@ -1,5 +1,10 @@
 # Intranet scolaire | Préparer un courriel de classe
 
+**[▶ Essayer la démo interactive : écrire à un parent](https://wassim-18.github.io/Portfolio/demo-message-parent.html)**
+
+Démo autonome : choisis un parent fictif, rédige un message et vérifie l’aperçu. Aucun courriel n’est envoyé.
+
+
 **Prototype Flask pour faciliter la communication avec les parents.** Le scénario : sélectionner une classe, personnaliser un modèle de message, vérifier l’aperçu, puis transmettre les courriels via un relais SMTP. L’aperçu permet de relire le texte avant un envoi groupé.
 
 ```mermaid

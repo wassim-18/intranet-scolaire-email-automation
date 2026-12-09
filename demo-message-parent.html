@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Message à un parent · Démo Intranet scolaire</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#182638;font:1rem/1.55 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:clamp(18px,4vw,48px)}header{background:#122946;color:white;border-radius:20px;padding:clamp(20px,4vw,36px);margin-bottom:22px}h1{font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.15;margin:12px 0}h2{margin-top:0}p{margin:8px 0}.badge{display:inline-block;border-radius:30px;padding:4px 12px;background:#d7fbe8;color:#154932;font-weight:700;font-size:.88rem}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}section,form{min-width:0;background:white;border:1px solid #d7e0eb;padding:clamp(18px,3vw,28px);border-radius:16px}label{display:block;font-weight:700;margin-top:15px}input,select,textarea,button{font:inherit}input,select,textarea{width:100%;border:1px solid #8093a8;border-radius:8px;padding:9px;margin-top:5px;color:inherit;background:white}textarea{min-height:135px;resize:vertical}button{background:#194fab;color:white;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer}button[type=reset]{background:#e7edf6;color:#243b55}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #2565c6;outline-offset:2px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.muted{color:#45576b}.paper{background:#f1f6fc;border-radius:10px;padding:15px;overflow-wrap:anywhere}#bodyText{white-space:pre-wrap;border-top:1px solid #cedae9;padding-top:12px;margin-top:12px}#status{min-height:1.6em;font-weight:600}@media(max-width:740px){.grid{grid-template-columns:1fr}}
+</style>
+<main><header><span class="badge">MODE DÉMO · DONNÉES FICTIVES</span><h1>Écrire à un parent</h1><p>Intranet scolaire · Un message individuel, un destinataire à vérifier.</p></header>
+<div class="grid"><form id="compose" autocomplete="off">
+<h2>1. Rédaction</h2>
+<label for="parent">Parent destinataire</label>
+<select id="parent" required><option value="">Choisir un parent</option><option value="0">Amélie Roy · famille démo A</option><option value="1">Karim Saïd · famille démo B</option></select>
+<p id="destination" class="muted" aria-live="polite">Aucun destinataire sélectionné.</p>
+<label for="subject">Objet</label><input id="subject" required maxlength="100" placeholder="Ex. Rencontre de suivi">
+<label for="message">Message</label><textarea id="message" required maxlength="1200" placeholder="Bonjour, j’aimerais convenir d’un moment pour discuter…"></textarea>
+<div class="actions"><button type="submit">Vérifier l’aperçu</button><button type="reset">Réinitialiser</button></div>
+</form>
+<section aria-labelledby="previewTitle"><h2 id="previewTitle">2. Aperçu du courriel</h2>
+<p class="muted">Aucun courriel ne sera envoyé. Le message n’est pas sauvegardé.</p>
+<p id="status" class="muted" role="status">Choisis un parent et rédige ton message.</p>
+<div id="preview" class="paper" hidden><p><strong>À :</strong> <span id="toText"></span></p><p><strong>Objet :</strong> <span id="subjectText"></span></p><p id="bodyText"></p></div>
+</section></div></main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const parents = [{name:"Amélie Roy",email:"amelie.roy@example.invalid"},{name:"Karim Saïd",email:"karim.said@example.invalid"}];
+const compose=$("compose"), select=$("parent"), subject=$("subject"), message=$("message"), preview=$("preview");
+function recipient(){return select.value==="" ? null : parents[select.value] || null;}
+function address(parent){return parent.name+" <"+parent.email+">";}
+function clearPreview(note){
+  preview.hidden=true;
+  for(const id of ["toText","subjectText","bodyText"]) $(id).textContent="";
+  $("status").textContent=note;
+}
+function sync(){
+  const parent=recipient();
+  $("destination").textContent=parent ? address(parent) : "Aucun destinataire sélectionné.";
+  clearPreview("Vérifie l’aperçu après chaque modification.");
+}
+compose.addEventListener("input",sync);
+select.addEventListener("change",sync);
+compose.addEventListener("submit",event=>{
+  event.preventDefault();
+  const parent=recipient(), title=subject.value.trim(), body=message.value.trim();
+  if(!parent || !title || !body){
+    clearPreview("Choisis un parent et complète l’objet et le message.");
+    return;
+  }
+  $("toText").textContent=address(parent);
+  $("subjectText").textContent=title;
+  $("bodyText").textContent=body;
+  preview.hidden=false;
+  $("status").textContent="Aperçu prêt. Vérifie le destinataire avant de continuer.";
+});
+compose.addEventListener("reset",()=>{
+  $("destination").textContent="Aucun destinataire sélectionné.";
+  clearPreview("Choisis un parent et rédige ton message.");
+});
+</script></html>
